@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Headphones",
+    "category": "Audio",
+    "price": 89.99,
+    "rating": 4.8,
+    "description": "Comfortable wireless headphones with clear sound and long battery life.",
+    "color": "#6366F1",
+    "emoji": "🎧"
+  },
+  {
+    "id": 2,
+    "name": "Smart Watch",
+    "category": "Wearables",
+    "price": 129.99,
+    "rating": 4.6,
+    "description": "Track your activity, sleep and notifications from your wrist.",
+    "color": "#0EA5E9",
+    "emoji": "⌚"
+  },
+  {
+    "id": 3,
+    "name": "Portable Speaker",
+    "category": "Audio",
+    "price": 59.99,
+    "rating": 4.7,
+    "description": "A compact speaker with rich sound for indoor and outdoor use.",
+    "color": "#F59E0B",
+    "emoji": "🔊"
+  },
+  {
+    "id": 4,
+    "name": "Laptop Stand",
+    "category": "Accessories",
+    "price": 39.99,
+    "rating": 4.5,
+    "description": "An ergonomic aluminum stand that improves posture and desk setup.",
+    "color": "#10B981",
+    "emoji": "💻"
+  },
+  {
+    "id": 5,
+    "name": "Mechanical Keyboard",
+    "category": "Accessories",
+    "price": 99.99,
+    "rating": 4.9,
+    "description": "Responsive mechanical keys with a clean, customizable layout.",
+    "color": "#EC4899",
+    "emoji": "⌨️"
+  },
+  {
+    "id": 6,
+    "name": "Travel Backpack",
+    "category": "Lifestyle",
+    "price": 74.99,
+    "rating": 4.7,
+    "description": "A durable everyday backpack with organized storage compartments.",
+    "color": "#8B5CF6",
+    "emoji": "🎒"
+  }
+]

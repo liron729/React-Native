@@ -6,6 +6,7 @@ import Albums from './screen/albums';
 import Photos from './screen/photos';
 import Todos from './screen/todos';
 import Users from './screen/users';
+import ProductsScreen from './screen/ProductsScreen';
 
 const resources = [
   { name: 'Posts', path: '/posts', count: '100', detail: 'Read articles', color: '#4F46E5', icon: 'P' },
@@ -14,11 +15,12 @@ const resources = [
   { name: 'Photos', path: '/photos', count: '5,000', detail: 'Explore galleries', color: '#EC4899', icon: 'H' },
   { name: 'Todos', path: '/todos', count: '200', detail: 'Plan your tasks', color: '#10B981', icon: 'T' },
   { name: 'Users', path: '/users', count: '10', detail: 'Meet the community', color: '#8B5CF6', icon: 'U' },
+  { name: 'Products', path: '/products', count: '6', detail: 'Browse curated products', color: '#F97316', icon: 'G' },
 ];
 
 export default function App() {
   const [screen, setScreen] = useState(null);
-  const screens = { Posts, Comments, Albums, Photos, Todos, Users };
+  const screens = { Posts, Comments, Albums, Photos, Todos, Users, Products: ProductsScreen };
 
   if (screen) {
     const Screen = screens[screen];
@@ -30,7 +32,7 @@ export default function App() {
       <View style={styles.hero}>
         <Text style={styles.eyebrow}>DEVELOPER API</Text>
         <Text style={styles.title}>Explore resources</Text>
-        <Text style={styles.subtitle}>Six ready-to-use collections for your next mobile project.</Text>
+        <Text style={styles.subtitle}>Seven ready-to-use collections for your next mobile project.</Text>
       </View>
 
       <View style={styles.grid}>

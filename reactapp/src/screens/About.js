@@ -1,15 +1,14 @@
-import React from "react";
-import { View, Text, StyleSheet, Button } from "react-native";
+import React from 'react';
+import { View, Text, StyleSheet, Button } from 'react-native';
 
-const About = ({ navigation }) => {
-    return (
+const About = ({navigation}) => {
+    return(
         <View style={styles.container}>
-            <Text>Welcome to the About Screen</Text>
-            <Button
-                title="Go back to home Screen"
-                onPress={() => navigation.navigate("Home")}
+            <Text>Welcome to About Screen</Text>
+            <Button 
+                title="Go to back to home"
+                onPress={() => navigation.goBack()}
             />
-
         </View>
     );
 }
@@ -17,8 +16,9 @@ const About = ({ navigation }) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 });
 

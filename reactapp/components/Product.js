@@ -1,23 +1,26 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
-export default function Product({ product }) {
+export default function ProductCard({ product }) {
+  const price = Number.isInteger(product.price) ? String(product.price) : product.price.toFixed(2);
+
   return (
     <View style={styles.card}>
-      <View style={[styles.image, { backgroundColor: product.color }]}>
-        <Text style={styles.emoji}>{product.emoji}</Text>
+      <View style={[styles.image, { backgroundColor: product.color || '#E8F4F7' }]}>
+        {product.imageUri ? (
+          <Image source={{ uri: product.imageUri }} style={styles.productImage} resizeMode="cover" />
+        ) : (
+          <Text style={styles.emoji}>{product.emoji || '📦'}</Text>
+        )}
       </View>
 
       <View style={styles.details}>
-        <View style={styles.topRow}>
-          <Text style={styles.category}>{product.category}</Text>
-          <Text style={styles.rating}>★ {product.rating}</Text>
-        </View>
-
-        <Text style={styles.name}>{product.name}</Text>
+        <Text style={styles.name} numberOfLines={1}>{product.name}</Text>
+        <Text style={styles.category}>{product.category}</Text>
         <Text style={styles.description} numberOfLines={2}>{product.description}</Text>
-
-        <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+        <View style={styles.priceBadge}>
+          <Text style={styles.price}>${price}</Text>
+        </View>
       </View>
     </View>
   );
@@ -25,17 +28,24 @@ export default function Product({ product }) {
 
 const styles = StyleSheet.create({
   card: {
+    minHeight: 132,
     flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderRadius: 18,
     padding: 12,
-    marginBottom: 14,
+    marginBottom: 13,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#E9EDF3',
+    shadowColor: '#263248',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 9,
+    elevation: 2,
   },
   image: {
-    width: 104,
-    height: 104,
+    width: 100,
+    height: 106,
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
@@ -43,42 +53,46 @@ const styles = StyleSheet.create({
   emoji: {
     fontSize: 48,
   },
+  productImage: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 14,
+  },
   details: {
     flex: 1,
+    minWidth: 0,
+    alignItems: 'flex-start',
     paddingLeft: 14,
   },
-  topRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  category: {
-    color: '#64748B',
-    fontSize: 12,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
-  rating: {
-    color: '#B45309',
-    fontSize: 13,
-    fontWeight: '700',
-  },
   name: {
-    color: '#0F172A',
-    fontSize: 18,
-    fontWeight: '800',
-    marginTop: 7,
-  },
-  description: {
-    color: '#64748B',
-    fontSize: 13,
-    lineHeight: 18,
-    marginTop: 4,
-  },
-  price: {
-    color: '#4F46E5',
+    color: '#263248',
     fontSize: 17,
     fontWeight: '800',
-    marginTop: 'auto',
+    maxWidth: '100%',
+  },
+  category: {
+    color: '#20B8D7',
+    fontSize: 12,
+    fontWeight: '700',
+    marginTop: 3,
+  },
+  description: {
+    color: '#818B9B',
+    fontSize: 11,
+    fontStyle: 'italic',
+    lineHeight: 15,
+    marginTop: 5,
+  },
+  priceBadge: {
+    backgroundColor: '#343F55',
+    borderRadius: 12,
+    paddingHorizontal: 11,
+    paddingVertical: 5,
+    marginTop: 7,
+  },
+  price: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '800',
   },
 });
